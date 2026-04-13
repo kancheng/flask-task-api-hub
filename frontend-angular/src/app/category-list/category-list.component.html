@@ -1,0 +1,57 @@
+<div>
+  <h1>分類管理</h1>
+  @if (msg) {
+    <div class="msg msg-ok">{{ msg }}</div>
+  }
+  @if (error) {
+    <div class="msg msg-err">{{ error }}</div>
+  }
+  <div class="card">
+    <h2>新增分類</h2>
+    <div class="row">
+      <label>
+        名稱
+        <input name="newName" [(ngModel)]="newName" (keydown.enter)="add()" />
+      </label>
+      <button type="button" class="btn btn-primary" (click)="add()">新增</button>
+    </div>
+  </div>
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>名稱</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of list; track c.id) {
+          <tr>
+            <td>{{ c.id }}</td>
+            <td>
+              @if (editing === c.id) {
+                <input
+                  [(ngModel)]="editName"
+                  [ngModelOptions]="{ standalone: true }"
+                  (keydown.enter)="saveEdit(c.id)"
+                />
+              } @else {
+                {{ c.name }}
+              }
+            </td>
+            <td>
+              @if (editing === c.id) {
+                <button type="button" class="btn btn-primary" (click)="saveEdit(c.id)">儲存</button>
+                <button type="button" class="btn" (click)="editing = null">取消</button>
+              } @else {
+                <button type="button" class="btn btn-link" (click)="startEdit(c)">編輯</button>
+                <button type="button" class="btn btn-danger" (click)="remove(c.id)">刪除</button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

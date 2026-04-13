@@ -1,0 +1,72 @@
+h1 {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+.card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: #8b949e;
+}
+input,
+select,
+textarea {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #e6edf3;
+  padding: 0.45rem 0.55rem;
+}
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.btn {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid #30363d;
+  background: #21262d;
+  color: #e6edf3;
+  cursor: pointer;
+  font-size: 0.875rem;
+  text-decoration: none;
+  margin-right: 0.5rem;
+}
+.btn-primary {
+  background: #238636;
+  border-color: #238636;
+}
+.btn-secondary {
+  background: #21262d;
+}
+.msg {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+}
+.msg-ok {
+  background: rgba(46, 160, 67, 0.15);
+  border: 1px solid #238636;
+  color: #3fb950;
+}
+.msg-err {
+  background: rgba(248, 81, 73, 0.12);
+  border: 1px solid #da3633;
+  color: #f85149;
+}

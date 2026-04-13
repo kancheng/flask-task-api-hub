@@ -1,0 +1,76 @@
+<div>
+  <h1>任務列表</h1>
+  @if (msg) {
+    <div class="msg msg-ok">{{ msg }}</div>
+  }
+  @if (error) {
+    <div class="msg msg-err">{{ error }}</div>
+  }
+  <div class="card">
+    <h2>篩選</h2>
+    <div class="row">
+      <label>
+        狀態
+        <select [(ngModel)]="filterStatus" (ngModelChange)="load()">
+          <option value="">全部</option>
+          <option value="pending">待處理</option>
+          <option value="in_progress">進行中</option>
+          <option value="completed">已完成</option>
+        </select>
+      </label>
+      <label>
+        優先級
+        <select [(ngModel)]="filterPriority" (ngModelChange)="load()">
+          <option value="">全部</option>
+          <option value="low">低</option>
+          <option value="medium">中</option>
+          <option value="high">高</option>
+        </select>
+      </label>
+      <label>
+        分類
+        <select [(ngModel)]="filterCategoryId" (ngModelChange)="load()">
+          <option value="">全部</option>
+          @for (c of categories; track c.id) {
+            <option [value]="'' + c.id">{{ c.name }}</option>
+          }
+        </select>
+      </label>
+      <a routerLink="/tasks/new" class="btn btn-primary">新增任務</a>
+    </div>
+  </div>
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>標題</th>
+          <th>分類</th>
+          <th>優先級</th>
+          <th>狀態</th>
+          <th>截止日</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (t of tasks; track t.id) {
+          <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.title }}</td>
+            <td>{{ t.category_name || '—' }}</td>
+            <td>{{ labels[t.priority] || t.priority }}</td>
+            <td>{{ labels[t.status] || t.status }}</td>
+            <td>{{ t.due_date || '—' }}</td>
+            <td>
+              <a class="btn btn-link" [routerLink]="['/tasks', t.id, 'edit']">編輯</a>
+              <button type="button" class="btn btn-danger" (click)="remove(t.id)">刪除</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (!tasks.length) {
+      <p class="empty">尚無任務</p>
+    }
+  </div>
+</div>

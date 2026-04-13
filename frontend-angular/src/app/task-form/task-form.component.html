@@ -1,0 +1,52 @@
+<div>
+  <h1>{{ isEdit ? '編輯任務' : '新增任務' }}</h1>
+  @if (msg) {
+    <div class="msg msg-ok">{{ msg }}</div>
+  }
+  @if (error) {
+    <div class="msg msg-err">{{ error }}</div>
+  }
+  <form class="card" (ngSubmit)="submit()">
+    <div class="fields">
+      <label>
+        任務名稱
+        <input name="title" [(ngModel)]="form.title" required />
+      </label>
+      <label>
+        描述
+        <textarea name="description" [(ngModel)]="form.description"></textarea>
+      </label>
+      <label>
+        分類
+        <select name="category_id" [(ngModel)]="form.category_id">
+          <option value="">（無）</option>
+          @for (c of categories; track c.id) {
+            <option [value]="'' + c.id">{{ c.name }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        優先級
+        <select name="priority" [(ngModel)]="form.priority">
+          <option value="low">低</option>
+          <option value="medium">中</option>
+          <option value="high">高</option>
+        </select>
+      </label>
+      <label>
+        狀態
+        <select name="status" [(ngModel)]="form.status">
+          <option value="pending">待處理</option>
+          <option value="in_progress">進行中</option>
+          <option value="completed">已完成</option>
+        </select>
+      </label>
+      <label>
+        截止日期
+        <input type="date" name="due_date" [(ngModel)]="form.due_date" />
+      </label>
+    </div>
+    <button type="submit" class="btn btn-primary">儲存</button>
+    <a routerLink="/tasks" class="btn btn-secondary">返回列表</a>
+  </form>
+</div>

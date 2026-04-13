@@ -1,0 +1,30 @@
+<div>
+  <h1>儀表板</h1>
+  <p class="hint">任務統計（串接 GET /api/tasks/stats）</p>
+  @if (error) {
+    <div class="msg msg-err">{{ error }}</div>
+  }
+  @if (!error && !stats) {
+    <div class="msg">載入中…</div>
+  }
+  @if (stats) {
+    <div class="stats">
+      <div class="stat">
+        <strong>{{ stats.total }}</strong>
+        <span>任務總數</span>
+      </div>
+      <div class="stat">
+        <strong>{{ stats.pending }}</strong>
+        <span>待處理</span>
+      </div>
+      <div class="stat">
+        <strong>{{ stats.in_progress }}</strong>
+        <span>進行中</span>
+      </div>
+      <div class="stat">
+        <strong>{{ stats.completed }}</strong>
+        <span>已完成</span>
+      </div>
+    </div>
+  }
+</div>
